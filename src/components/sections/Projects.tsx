@@ -1,9 +1,10 @@
+
 "use client";
 
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CheckCircle, TrendingUp } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Button from "../ui/Button";
 
 const PROJECTS = [
@@ -54,31 +55,40 @@ const PROJECTS = [
 export default function Projects() {
   const handleScrollToContact = () => {
     const contactSection = document.querySelector("#contact");
+
     if (contactSection) {
       window.scrollTo({
-        top: contactSection.getBoundingClientRect().top + window.scrollY - 80,
+        top:
+          contactSection.getBoundingClientRect().top +
+          window.scrollY -
+          80,
         behavior: "smooth",
       });
     }
   };
 
   return (
-    <section id="projects" className="py-24 bg-white relative overflow-hidden">
+    <section
+      id="projects"
+      className="py-24 bg-white relative overflow-hidden"
+    >
       {/* Decorative Blur */}
       <div className="absolute top-1/4 right-0 w-96 h-96 rounded-full bg-secondary/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Title */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-4 max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-primary">
               Success Stories
             </span>
+
             <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
               Featured Client Campaigns and Real Performance Results
             </h2>
           </div>
+
           <Button
             variant="outline"
             icon={ArrowRight}
@@ -101,26 +111,17 @@ export default function Projects() {
               className="group rounded-3xl border border-gray-100 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
               {/* Client Logo Header Block */}
-<div className="h-48 relative overflow-hidden shrink-0 bg-white">
-  <Image
-    src={project.logo}
-    alt={`${project.title} logo`}
-    fill
-    sizes="(max-width: 1024px) 100vw, 33vw"
-    className="object-contain p-4"
-  />
+              <div className="h-48 relative overflow-hidden shrink-0 bg-white">
+                <Image
+                  src={project.logo}
+                  alt={`${project.title} logo`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-contain p-4"
+                />
 
-  {/* Categories Badge */}
-  <div className="absolute bottom-6 left-6 z-10 glass-dark text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 rounded-full">
-    {project.category}
-  </div>
-</div>
-                
-                {/* Glowing Overlay */}
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
-                
                 {/* Categories Badge */}
-                <div className="relative z-10 glass-dark text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 rounded-full">
+                <div className="absolute bottom-6 left-6 z-10 glass-dark text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 rounded-full">
                   {project.category}
                 </div>
               </div>
@@ -132,8 +133,10 @@ export default function Projects() {
                     <h3 className="text-xl font-bold text-bg-dark group-hover:text-primary transition-colors duration-300">
                       {project.title}
                     </h3>
+
                     <ArrowUpRight className="w-5 h-5 text-muted group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
                   </div>
+
                   <p className="text-muted text-sm leading-relaxed">
                     {project.description}
                   </p>
@@ -143,7 +146,10 @@ export default function Projects() {
                 <div className="grid grid-cols-3 gap-2 pt-6 mt-6 border-t border-gray-100 text-center">
                   {project.results.map((res) => (
                     <div key={res.label} className="space-y-1">
-                      <div className="text-lg font-black text-bg-dark tracking-tight">{res.value}</div>
+                      <div className="text-lg font-black text-bg-dark tracking-tight">
+                        {res.value}
+                      </div>
+
                       <div className="text-[10px] font-bold text-muted uppercase tracking-wider leading-none">
                         {res.label}
                       </div>
@@ -154,7 +160,6 @@ export default function Projects() {
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
