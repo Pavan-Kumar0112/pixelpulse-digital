@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12">
         <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75 }} className="lg:col-span-7">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9a52e]/25 bg-[#d9a52e]/[.07] px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#e9bd54]"><span className="h-1.5 w-1.5 rounded-full bg-[#e9bd54] shadow-[0_0_12px_#e9bd54]" /> Strategy. Visibility. Growth.</div>
-          <h1 className="max-w-4xl text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-6xl md:text-7xl xl:text-[82px]">Make your brand <span className="text-gradient">impossible</span> to ignore.</h1>
+          <h1 className="max-w-4xl text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-6xl md:text-7xl xl:text-[82px]">Marketing Agency <span className="text-gradient">Best</span> in Bangalore.</h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-white/60 sm:text-lg">We help ambitious businesses get discovered, attract the right customers and turn online attention into meaningful enquiries.</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <button onClick={() => scrollTo("#contact")} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#c18a20] via-[#f1c65b] to-[#d39a28] px-7 py-4 text-xs font-black uppercase tracking-[.12em] text-black shadow-[0_10px_35px_rgba(217,165,46,.18)] transition hover:-translate-y-0.5">Discuss your growth <ArrowUpRight size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
