@@ -6,8 +6,7 @@ import { motion } from "framer-motion";
 export default function FloatingWhatsApp() {
   const phoneNumber = "918618605595";
 const message = encodeURIComponent("Hi Apex Marketing Agency! I'd like to know more about your digital marketing services.");
-const whatsappUrl = `https://wa.me/${918618605595}?text=${Hi, I would like to connect}`;
-
+const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
   return (
     <motion.a
       href={whatsappUrl}
