@@ -4,9 +4,9 @@ import React from "react";
 import { motion } from "framer-motion";
 
 export default function FloatingWhatsApp() {
-  const phoneNumber = "1234567890"; // Mock number
-  const message = encodeURIComponent("Hi PixelPulse! I'd like to book a free digital marketing strategy call.");
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+  const phoneNumber = "918618605595";
+const message = encodeURIComponent("Hi Apex Marketing Agency! I'd like to know more about your digital marketing services.");
+const whatsappUrl = `https://wa.me/${918618605595}?text=${Hi, I would like to connect}`;
 
   return (
     <motion.a
