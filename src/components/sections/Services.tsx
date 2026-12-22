@@ -101,14 +101,11 @@ export default function Services() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
-            Our Expertise
+            Our Services
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-            Tailored Marketing Services Designed to Scale
-          </h2>
-          <p className="text-muted text-base leading-relaxed">
-            We don't offer generic templates. We construct targeted omnichannel growth formulas designed specifically for your target audience and budget.
-          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+  Tailored Marketing Services Designed to Get Customers
+</h2>
         </div>
 
         {/* Services Grid */}
