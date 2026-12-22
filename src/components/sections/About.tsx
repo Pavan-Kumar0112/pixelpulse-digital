@@ -28,7 +28,9 @@ export default function About() {
             </span>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-              The Person behind Apex Marketing Agency
+              The Person Behind 
+              <br />
+              Apex Marketing Agency
             </h2>
           </div>
 
