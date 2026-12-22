@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle, TrendingUp } from "lucide-react";
 import Button from "../ui/Button";
@@ -8,6 +9,7 @@ import Button from "../ui/Button";
 const PROJECTS = [
   {
     id: "fintech",
+    logo: "/gp-properties-card.webp",
     title: "Aura FinTech",
     category: "Financial Technology",
     description: "Built and scaled Aura's organic presence, combined with surgical search campaigns to capture high-value customer acquisitions.",
@@ -21,6 +23,7 @@ const PROJECTS = [
   },
   {
     id: "ecommerce",
+    logo: "/calids-card.webp",
     title: "Velo Fashion Group",
     category: "E-Commerce & Retail",
     description: "Re-engineered Velo's Meta Ads funnel and landing page architecture to unlock maximum direct-to-consumer purchase conversions.",
@@ -34,6 +37,7 @@ const PROJECTS = [
   },
   {
     id: "saas",
+    logo: "/white-horse-spaces-card.webp",
     title: "Solas Health Tech",
     category: "B2B SaaS / MedTech",
     description: "Created a comprehensive SEO cluster strategy coupled with localized LinkedIn ads to capture enterprise accounts.",
@@ -96,23 +100,21 @@ export default function Projects() {
               transition={{ duration: 0.6, delay: idx * 0.1 }}
               className="group rounded-3xl border border-gray-100 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
-              {/* Graphic Header Block */}
-              <div className={`h-48 bg-gradient-to-tr ${project.gradient} p-6 relative overflow-hidden flex items-end shrink-0`}>
-                {/* SVG Mock chart background */}
-                <div className="absolute inset-0 opacity-20 pointer-events-none">
-                  <svg className="w-full h-full" viewBox="0 0 200 100" preserveAspectRatio="none">
-                    <path
-                      d={`M 0 100 ${project.chartDots.map((val, i) => `L ${(200 / 6) * i} ${100 - val}`).join(" ")} L 200 100 Z`}
-                      fill="rgba(255,255,255,0.4)"
-                    />
-                    <path
-                      d={`M 0 ${100 - project.chartDots[0]} ${project.chartDots.map((val, i) => `S ${(200 / 6) * i} ${100 - val}`).join(" ")}`}
-                      fill="none"
-                      stroke="#ffffff"
-                      strokeWidth="2.5"
-                    />
-                  </svg>
-                </div>
+              {/* Client Logo Header Block */}
+<div className="h-48 relative overflow-hidden shrink-0 bg-white">
+  <Image
+    src={project.logo}
+    alt={`${project.title} logo`}
+    fill
+    sizes="(max-width: 1024px) 100vw, 33vw"
+    className="object-contain p-4"
+  />
+
+  {/* Categories Badge */}
+  <div className="absolute bottom-6 left-6 z-10 glass-dark text-white text-[10px] uppercase font-bold tracking-wider px-3 py-1.5 rounded-full">
+    {project.category}
+  </div>
+</div>
                 
                 {/* Glowing Overlay */}
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
