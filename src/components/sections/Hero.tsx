@@ -1,227 +1,37 @@
 "use client";
 
-import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, BarChart3, TrendingUp, Sparkles, Target, Zap } from "lucide-react";
-import Button from "../ui/Button";
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Bot, Search, Target } from "lucide-react";
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  // Hero Parallax Scroll effects
-  const heroY = useTransform(scrollY, [0, 500], [0, 150]);
-  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-
-  const handleScrollTo = (id: string) => {
-    const target = document.querySelector(id);
-    if (target) {
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - 80,
-        behavior: "smooth",
-      });
-    }
-  };
-
+  const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden bg-bg-light grid-dots"
-    >
-      {/* Premium Animated Blob Elements */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-primary/20 blur-[120px] animate-blob-spin pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-accent/15 blur-[120px] animate-blob-spin pointer-events-none [animation-delay:4s]" />
-
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-        
-        {/* Left Column: Text Content */}
-        <motion.div
-          style={{ y: heroY, opacity: heroOpacity }}
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="lg:col-span-6 space-y-8"
-        >
-          {/* Sparkle Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-primary/10 text-primary font-semibold text-xs tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5" />
-            Empowering Next-Gen Brands
+    <section id="hero" className="relative flex min-h-[760px] items-center overflow-hidden bg-[#070707] pb-20 pt-32 sm:min-h-screen sm:pt-28">
+      <div className="absolute inset-0 grid-dots opacity-50" />
+      <div className="absolute -left-40 top-24 h-[440px] w-[440px] rounded-full bg-[#b77d16]/10 blur-[130px]" />
+      <div className="absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[#d9a52e]/[.08] blur-[140px]" />
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12">
+        <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75 }} className="lg:col-span-7">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#d9a52e]/25 bg-[#d9a52e]/[.07] px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#e9bd54]"><span className="h-1.5 w-1.5 rounded-full bg-[#e9bd54] shadow-[0_0_12px_#e9bd54]" /> Strategy. Visibility. Growth.</div>
+          <h1 className="max-w-4xl text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-6xl md:text-7xl xl:text-[82px]">Make your brand <span className="text-gradient">impossible</span> to ignore.</h1>
+          <p className="mt-7 max-w-xl text-base leading-8 text-white/60 sm:text-lg">We help ambitious businesses get discovered, attract the right customers and turn online attention into meaningful enquiries.</p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <button onClick={() => scrollTo("#contact")} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#c18a20] via-[#f1c65b] to-[#d39a28] px-7 py-4 text-xs font-black uppercase tracking-[.12em] text-black shadow-[0_10px_35px_rgba(217,165,46,.18)] transition hover:-translate-y-0.5">Discuss your growth <ArrowUpRight size={17} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
+            <button onClick={() => scrollTo("#services")} className="inline-flex items-center gap-3 rounded-full border border-white/20 px-7 py-4 text-xs font-bold uppercase tracking-[.12em] text-white/85 transition hover:border-[#d9a52e]/60 hover:text-[#f2c65c]">Explore services <ArrowDown size={15} /></button>
           </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-bg-dark leading-[1.1] sm:leading-[1.05]">
-            Grow Your Brand with{" "}
-            <span className="text-gradient font-black">
-              Data-Driven
-            </span>{" "}
-            Digital Marketing
-          </h1>
-
-          <p className="text-muted text-lg sm:text-xl leading-relaxed max-w-xl">
-            We merge design sophistication, deep analytics, and high-performance acquisition channels to scale startups and enterprise brands.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Button
-              variant="primary"
-              size="lg"
-              icon={ArrowRight}
-              onClick={() => handleScrollTo("#contact")}
-              className="group"
-            >
-              Get Free Strategy Call
-            </Button>
-            <Button
-              variant="glass"
-              size="lg"
-              onClick={() => handleScrollTo("#projects")}
-            >
-              View Portfolio
-            </Button>
-          </div>
-
-          {/* Quick trust metrics */}
-          <div className="pt-8 border-t border-gray-100 flex items-center gap-8 text-sm text-muted">
-            <div>
-              <span className="block text-2xl font-bold text-bg-dark">99%</span>
-              Client Retention Rate
-            </div>
-            <div className="w-[1px] h-10 bg-gray-200" />
-            <div>
-              <span className="block text-2xl font-bold text-bg-dark">4.9/5</span>
-              Average Rating
-            </div>
-          </div>
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-7 text-[10px] font-bold uppercase tracking-[.17em] text-white/45"><span>Search engine optimisation</span><span className="hidden h-1 w-1 rounded-full bg-[#d9a52e] sm:block" /><span>Paid advertising</span><span className="hidden h-1 w-1 rounded-full bg-[#d9a52e] sm:block" /><span>AI visibility</span></div>
         </motion.div>
 
-        {/* Right Column: Interactive Marketing Dashboards */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.0, ease: "easeOut", delay: 0.2 }}
-          className="lg:col-span-6 relative w-full aspect-[4/3] max-w-xl mx-auto flex items-center justify-center"
-        >
-          {/* Main central dashboard */}
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}
-            className="w-[85%] bg-white rounded-3xl border border-gray-100 shadow-2xl p-6 relative z-10"
-          >
-            {/* Window bar header */}
-            <div className="flex justify-between items-center mb-6">
-              <div className="flex gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-400" />
-                <span className="w-3 h-3 rounded-full bg-amber-400" />
-                <span className="w-3 h-3 rounded-full bg-green-400" />
-              </div>
-              <div className="text-[10px] text-muted font-mono tracking-widest uppercase">
-                PixelPulse Analytics
-              </div>
+        <motion.div initial={{ opacity: 0, x: 35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .9, delay: .15 }} className="relative mx-auto w-full max-w-[510px] lg:col-span-5">
+          <div className="absolute inset-8 rounded-full bg-[#d9a52e]/10 blur-[85px]" />
+          <div className="relative overflow-hidden rounded-[30px] border border-[#d9a52e]/25 bg-gradient-to-br from-[#191713] via-[#101010] to-[#080808] p-6 shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:p-8">
+            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#d9a52e]">The Apex approach</p><p className="mt-1 text-sm font-semibold text-white">Visibility that moves business forward.</p></div><div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9a52e]/35 text-[#e9bd54]"><Target size={19} /></div></div>
+            <div className="space-y-4 py-6">
+              {[{icon:Search,title:"Be found",desc:"Show up when customers search for what you offer."},{icon:Target,title:"Get chosen",desc:"Reach the right audience with focused campaigns."},{icon:Bot,title:"Stay visible",desc:"Build your presence across search and AI discovery."}].map((item,i)=><motion.div key={item.title} initial={{ opacity:0, y:12 }} animate={{ opacity:1,y:0 }} transition={{ delay:.35+i*.13 }} className="flex items-start gap-4 rounded-2xl border border-white/[.07] bg-white/[.035] p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d9a52e]/10 text-[#e9bd54]"> <item.icon size={19}/></div><div><h3 className="text-sm font-bold text-white">{item.title}</h3><p className="mt-1 text-xs leading-6 text-white/45">{item.desc}</p></div><span className="ml-auto pt-1 text-xs text-[#d9a52e]">0{i+1}</span></motion.div>)}
             </div>
-
-            {/* Header metrics */}
-            <div className="mb-6">
-              <span className="text-xs text-muted font-medium">Monthly Active Revenue</span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-3xl font-black text-bg-dark tracking-tight">$84,230</span>
-                <span className="text-xs font-semibold text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3" /> +24.8%
-                </span>
-              </div>
-            </div>
-
-            {/* Custom SVG line chart */}
-            <div className="w-full h-32 relative">
-              <svg className="w-full h-full" viewBox="0 0 300 100" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6D28D9" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
-                {/* Grid Lines */}
-                <line x1="0" y1="20" x2="300" y2="20" stroke="#F3F4F6" strokeWidth="1" strokeDasharray="3" />
-                <line x1="0" y1="50" x2="300" y2="50" stroke="#F3F4F6" strokeWidth="1" strokeDasharray="3" />
-                <line x1="0" y1="80" x2="300" y2="80" stroke="#F3F4F6" strokeWidth="1" strokeDasharray="3" />
-                {/* Chart Path */}
-                <path
-                  d="M 0 85 Q 30 75 60 40 T 120 50 T 180 20 T 240 30 T 300 10"
-                  fill="none"
-                  stroke="#6D28D9"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 0 85 Q 30 75 60 40 T 120 50 T 180 20 T 240 30 T 300 10 L 300 100 L 0 100 Z"
-                  fill="url(#chartGradient)"
-                />
-              </svg>
-            </div>
-            
-            {/* Chart footer labels */}
-            <div className="flex justify-between items-center text-[10px] text-muted font-mono mt-4">
-              <span>Wk 1</span>
-              <span>Wk 2</span>
-              <span>Wk 3</span>
-              <span>Wk 4</span>
-            </div>
-          </motion.div>
-
-          {/* Floating Card 1: Traffic Acquisition (Donut chart representation) */}
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 5, ease: "easeInOut", repeat: Infinity, delay: 0.5 }}
-            className="absolute top-0 right-[-10px] w-[50%] bg-white rounded-2xl border border-gray-100 shadow-xl p-4 z-20"
-          >
-            <div className="flex items-center gap-2 text-xs font-semibold text-bg-dark mb-3">
-              <BarChart3 className="w-4 h-4 text-accent" />
-              Traffic Sources
-            </div>
-            <div className="space-y-2">
-              <div className="space-y-1">
-                <div className="flex justify-between text-[10px] font-medium text-muted">
-                  <span>Google Ads</span>
-                  <span>42%</span>
-                </div>
-                <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-primary h-full w-[42%]" />
-                </div>
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-[10px] font-medium text-muted">
-                  <span>Meta PPC</span>
-                  <span>35%</span>
-                </div>
-                <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-secondary h-full w-[35%]" />
-                </div>
-              </div>
-              <div className="space-y-1">
-                <div className="flex justify-between text-[10px] font-medium text-muted">
-                  <span>SEO (Organic)</span>
-                  <span>23%</span>
-                </div>
-                <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-accent h-full w-[23%]" />
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Floating Card 2: Conversion Growth */}
-          <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 7, ease: "easeInOut", repeat: Infinity, delay: 1.0 }}
-            className="absolute bottom-[-15px] left-0 w-[48%] bg-white rounded-2xl border border-gray-100 shadow-xl p-4 z-20"
-          >
-            <div className="flex items-center gap-2 text-xs font-semibold text-bg-dark mb-2">
-              <Target className="w-4 h-4 text-secondary" />
-              Conversion rate
-            </div>
-            <div className="text-2xl font-black text-bg-dark tracking-tight">12.4%</div>
-            <span className="text-[10px] text-muted flex items-center gap-1 mt-1 font-medium">
-              <Zap className="w-3 h-3 text-amber-500 fill-amber-500" /> vs. 8.2% baseline
-            </span>
-          </motion.div>
-
+            <div className="flex items-center justify-between border-t border-white/10 pt-5"><span className="text-[9px] font-semibold uppercase tracking-[.2em] text-white/35">Built around your business goals</span><span className="h-px w-12 bg-gradient-to-r from-[#d9a52e] to-transparent" /></div>
+          </div>
+          <div className="absolute -bottom-5 -right-3 rounded-xl border border-[#d9a52e]/25 bg-[#17140e] px-4 py-3 shadow-xl sm:-right-7"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#d9a52e]">APEX</p><p className="mt-1 text-[10px] text-white/60">Strategy · Visibility · Growth</p></div>
         </motion.div>
       </div>
     </section>
