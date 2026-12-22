@@ -28,7 +28,7 @@ export default function About() {
             </span>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-              I Take The Work Seriously. And I Get It Done.
+              The Person behind Apex Marketing Agency
             </h2>
           </div>
 
@@ -39,10 +39,7 @@ export default function About() {
               </h3>
 
               <p className="text-muted text-sm leading-relaxed">
-                When I take on a project, I don't believe in dragging things
-                out or making simple tasks complicated. I understand what
-                needs to be done, get to work, and give it my full attention.
-                I value speed, but never at the cost of quality.
+                I don't believe in doing work just for the sake of getting it done. When I take on a project, I want to understand what the business needs, figure out the best way forward and get things moving. I value speed, but never at the cost of doing things carelessly. I pay attention to the details, take responsibility for my work and keep looking for ways to make things better.
               </p>
             </div>
 
@@ -52,10 +49,7 @@ export default function About() {
               </h3>
 
               <p className="text-muted text-sm leading-relaxed">
-                I pay attention to the details, take responsibility for my
-                work, and don't settle for simply ticking boxes. I keep an
-                eye on what's working, identify what needs improvement, and
-                make sure the work doesn't get left unattended.
+                I get straight to the point. No unnecessary complications. I focus on what needs to be done and prioritise the work that matters. I don't settle for just getting it done. I review my work, look for mistakes and keep improving wherever I can.
               </p>
             </div>
           </div>
