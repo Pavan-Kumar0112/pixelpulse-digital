@@ -82,7 +82,7 @@ export default function About() {
                 fill
                 quality={100}
                 sizes="(max-width: 1024px) 50vw, 300px"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
           </div>
