@@ -1,95 +1,167 @@
 
 "use client";
 
-import React from "react";
-import TestimonialCarousel from "../ui/TestimonialCarousel";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const TESTIMONIALS = [
-  {
-    id: "1",
-    quote: "A to Z Gardening",
-    author: "A to Z Gardening",
-    role: "Landscaping Services",
-    company: "A to Z Gardening",
-    rating: 5,
-    logo: "/a-to-z-gardening.webp",
-  },
-  {
-    id: "2",
-    quote: "Calids",
-    author: "Calids",
-    role: "Landscaping Services",
-    company: "Calids",
-    rating: 5,
-    logo: "/calids.webp",
-  },
-  {
-    id: "3",
-    quote: "Fremeazo",
-    author: "Fremeazo",
-    role: "Online Meat Delivery",
-    company: "Fremeazo",
-    rating: 5,
-    logo: "/fremeazo.webp",
-  },
-  {
-    id: "4",
-    quote: "GP Properties",
-    author: "GP Properties",
-    role: "Real Estate Agency",
-    company: "GP Properties",
-    rating: 5,
-    logo: "/gp-properties.webp",
-  },
-  {
-    id: "5",
-    quote: "Nakshe",
-    author: "Nakshe",
-    role: "Business",
-    company: "Nakshe",
-    rating: 5,
-    logo: "/nakshe.webp",
-  },
-  {
-    id: "6",
-    quote: "We3 Architects",
-    author: "We3 Architects",
-    role: "Architecture",
-    company: "We3 Architects",
-    rating: 5,
-    logo: "/we3-architects.webp",
-  },
-  {
-    id: "7",
-    quote: "White Horse Spaces",
-    author: "White Horse Spaces",
-    role: "Interior Designing",
-    company: "White Horse Spaces",
-    rating: 5,
-    logo: "/white-horse-spaces.webp",
-  },
-];
+interface Testimonial {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  rating: number;
+  logo: string;
+}
 
-export default function Testimonials() {
+interface TestimonialCarouselProps {
+  testimonials: Testimonial[];
+}
+
+export default function TestimonialCarousel({
+  testimonials,
+}: TestimonialCarouselProps) {
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const hasTestimonials = testimonials.length > 0;
+  const current = testimonials[index];
+
+  const nextSlide = () => {
+    setDirection(1);
+    setIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevSlide = () => {
+    setDirection(-1);
+    setIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
+    );
+  };
+
+  useEffect(() => {
+    if (testimonials.length <= 1) return;
+
+    const timer = setInterval(() => {
+      setDirection(1);
+      setIndex((prev) => (prev + 1) % testimonials.length);
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, [testimonials.length]);
+
+  if (!hasTestimonials) return null;
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      x: dir > 0 ? 100 : -100,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        x: { type: "spring" as const, stiffness: 300, damping: 30 },
+        opacity: { duration: 0.2 },
+      },
+    },
+    exit: (dir: number) => ({
+      x: dir < 0 ? 100 : -100,
+      opacity: 0,
+      transition: {
+        x: { type: "spring" as const, stiffness: 300, damping: 30 },
+        opacity: { duration: 0.2 },
+      },
+    }),
+  };
+
   return (
-    <section id="testimonials" className="section-padding bg-bg-dark overflow-hidden">
-      <div className="container-custom">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-primary font-bold tracking-widest uppercase text-sm mb-3 block">
-            Our Clients
-          </span>
+    <div className="relative w-full max-w-4xl mx-auto px-4 md:px-12 py-12">
 
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Businesses We've Worked With
-          </h2>
+      {/* Main Slide Container */}
+      <div className="relative overflow-hidden min-h-[300px] flex items-center justify-center">
 
-          <p className="text-gray-300 text-lg">
-            A look at some of the businesses we've had the opportunity to work with.
-          </p>
-        </div>
+        <AnimatePresence initial={false} custom={direction} mode="wait">
+          <motion.div
+            key={current.id}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="w-full flex flex-col items-center text-center px-4"
+          >
 
-        <TestimonialCarousel testimonials={TESTIMONIALS} />
+            {/* Client Logo */}
+            <div className="mt-4 w-[280px] max-w-full h-[140px] relative overflow-hidden rounded-xl border border-[#B99743] bg-[#FAF9F5] shadow-sm">
+              <Image
+                src={current.logo}
+                alt={`${current.company} logo`}
+                fill
+                sizes="280px"
+                className="object-contain p-2"
+              />
+            </div>
+
+            {/* Client Name */}
+            <h3 className="mt-6 text-xl md:text-2xl font-bold text-white">
+              {current.company}
+            </h3>
+
+            {/* Client Industry */}
+            <p className="mt-2 text-sm md:text-base text-gray-300">
+              {current.role}
+            </p>
+
+          </motion.div>
+        </AnimatePresence>
+
       </div>
-    </section>
+
+      {/* Navigation Buttons */}
+      {testimonials.length > 1 && (
+        <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between pointer-events-none px-2">
+
+          <button
+            onClick={prevSlide}
+            className="w-10 h-10 rounded-full border border-[#B99743]/40 bg-white shadow-sm flex items-center justify-center text-gray-700 hover:text-[#B99743] hover:border-[#B99743] pointer-events-auto transition-all cursor-pointer"
+            aria-label="Previous slide"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <button
+            onClick={nextSlide}
+            className="w-10 h-10 rounded-full border border-[#B99743]/40 bg-white shadow-sm flex items-center justify-center text-gray-700 hover:text-[#B99743] hover:border-[#B99743] pointer-events-auto transition-all cursor-pointer"
+            aria-label="Next slide"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+        </div>
+      )}
+
+      {/* Slide Indicators */}
+      <div className="flex justify-center gap-2 mt-8">
+        {testimonials.map((item, i) => (
+          <button
+            key={item.id}
+            onClick={() => {
+              setDirection(i > index ? 1 : -1);
+              setIndex(i);
+            }}
+            className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+              i === index
+                ? "w-8 bg-[#B99743]"
+                : "w-2.5 bg-gray-400 hover:bg-gray-300"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+
+    </div>
   );
 }
