@@ -79,10 +79,8 @@ export default function TestimonialCarousel({
 
   return (
     <div className="relative w-full max-w-4xl mx-auto px-4 md:px-12 py-12">
-
       {/* Main Slide Container */}
       <div className="relative overflow-hidden min-h-[300px] flex items-center justify-center">
-
         <AnimatePresence initial={false} custom={direction} mode="wait">
           <motion.div
             key={current.id}
@@ -93,7 +91,6 @@ export default function TestimonialCarousel({
             exit="exit"
             className="w-full flex flex-col items-center text-center px-4"
           >
-
             {/* Five Gold Stars */}
             <div
               className="flex items-center justify-center gap-1 mb-4"
@@ -103,16 +100,16 @@ export default function TestimonialCarousel({
                 <Star
                   key={i}
                   className={`w-6 h-6 transition-all duration-300 ${
-  i < current.rating
-    ? "fill-[#FFD700] text-[#FFD700] drop-shadow-[0_0_5px_rgba(255,215,0,0.9)]"
-    : "fill-transparent text-[#FFD700]/40"
-}`}
+                    i < current.rating
+                      ? "fill-[#FFD700] text-[#FFD700] drop-shadow-[0_0_5px_rgba(255,215,0,0.9)]"
+                      : "fill-transparent text-[#FFD700]/40"
+                  }`}
                 />
               ))}
             </div>
 
             {/* Client Logo */}
-            <div className="mt-0 w-[280px] max-w-full h-[140px] relative overflow-hidden rounded-xl border border-[#B99743] bg-[#FAF9F5] shadow-sm">
+            <div className="mt-0 w-[280px] max-w-full h-[140px] relative overflow-hidden rounded-xl border-2 border-[#D4AF37] bg-transparent shadow-sm">
               <Image
                 src={current.logo}
                 alt={`${current.company} logo`}
@@ -131,16 +128,13 @@ export default function TestimonialCarousel({
             <p className="mt-2 text-sm md:text-base text-gray-300">
               {current.role}
             </p>
-
           </motion.div>
         </AnimatePresence>
-
       </div>
 
       {/* Navigation Buttons */}
       {testimonials.length > 1 && (
         <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between pointer-events-none px-2">
-
           <button
             onClick={prevSlide}
             className="w-10 h-10 rounded-full border border-[#B99743]/40 bg-white shadow-sm flex items-center justify-center text-gray-700 hover:text-[#B99743] hover:border-[#B99743] pointer-events-auto transition-all cursor-pointer"
@@ -156,7 +150,6 @@ export default function TestimonialCarousel({
           >
             <ChevronRight className="w-5 h-5" />
           </button>
-
         </div>
       )}
 
@@ -178,7 +171,6 @@ export default function TestimonialCarousel({
           />
         ))}
       </div>
-
     </div>
   );
 }
