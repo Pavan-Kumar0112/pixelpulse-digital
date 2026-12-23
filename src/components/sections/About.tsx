@@ -4,7 +4,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Clock, Instagram } from "lucide-react";
+import { Clock } from "lucide-react";
 
 export default function About() {
   return (
@@ -41,7 +41,12 @@ export default function About() {
               </h3>
 
               <p className="text-muted text-sm leading-relaxed">
-                I don't believe in doing work just for the sake of getting it done. When I take on a project, I want to understand what the business needs, figure out the best way forward and get things moving. I value speed, but never at the cost of doing things carelessly. I pay attention to the details, take responsibility for my work and keep looking for ways to make things better.
+                I don't believe in doing work just for the sake of getting it
+                done. When I take on a project, I want to understand what the
+                business needs, figure out the best way forward and get things
+                moving. I value speed, but never at the cost of doing things
+                carelessly. I pay attention to the details, take responsibility
+                for my work and keep looking for ways to make things better.
               </p>
             </div>
 
@@ -51,7 +56,10 @@ export default function About() {
               </h3>
 
               <p className="text-muted text-sm leading-relaxed">
-                I get straight to the point. No unnecessary complications. I focus on what needs to be done and prioritise the work that matters. I don't settle for just getting it done. I review my work, look for mistakes and keep improving wherever I can.
+                I get straight to the point. No unnecessary complications. I
+                focus on what needs to be done and prioritise the work that
+                matters. I don't settle for just getting it done. I review my
+                work, look for mistakes and keep improving wherever I can.
               </p>
             </div>
           </div>
@@ -101,7 +109,27 @@ export default function About() {
           {/* Instagram Followers Card */}
           <div className="p-6 rounded-2xl border border-gray-100 bg-white hover:border-primary/10 hover:shadow-lg transition-all duration-300 group">
             <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 text-amber-500 bg-amber-500/5">
-              <Instagram className="w-6 h-6" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="0.8"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
             </div>
 
             <div className="text-3xl sm:text-4xl font-black text-bg-dark tracking-tight">
