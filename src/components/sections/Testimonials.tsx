@@ -7,88 +7,94 @@ import TestimonialCarousel from "../ui/TestimonialCarousel";
 const TESTIMONIALS = [
   {
     id: "1",
-    quote: "PixelPulse tripled our acquisition volume in 6 months while lowering our customer acquisition cost (CAC) by 32%. Their technical SEO and creative Meta Ads strategy completely transformed our business.",
-    author: "Marcus Sterling",
-    role: "VP of Marketing",
-    company: "Aura FinTech",
+    quote: "A to Z Gardening",
+    author: "A to Z Gardening",
+    role: "Landscaping Services",
+    company: "A to Z Gardening",
     rating: 5,
-    logo: "Aura FinTech",
+    logo: "/a-to-z-gardening.webp",
   },
   {
     id: "2",
-    quote: "The team at PixelPulse acts like an extension of our own growth squad. They design fast, code beautifully, and report metrics with absolute transparency. Highly recommended for any D2C brand.",
-    author: "Clara Thorne",
-    role: "CEO & Founder",
-    company: "Velo Fashion Group",
+    quote: "Calids",
+    author: "Calids",
+    role: "Landscaping Services",
+    company: "Calids",
     rating: 5,
-    logo: "Velo Retail",
+    logo: "/calids.webp",
   },
   {
     id: "3",
-    quote: "We had issues attributing ROI across multiple ad networks. PixelPulse sorted our data tracking stack, built custom attribution models, and scaled our enterprise sales pipelines by 84%.",
-    author: "Jonathan Miller",
-    role: "Director of Growth",
-    company: "Solas Health",
+    quote: "Fremeazo",
+    author: "Fremeazo",
+    role: "Online Meat Delivery",
+    company: "Fremeazo",
     rating: 5,
-    logo: "Solas Health",
+    logo: "/fremeazo.webp",
   },
-];
-
-const LOGOS = [
-  "Aura FinTech",
-  "Velo Retail",
-  "Solas MedTech",
-  "Pulse Saas",
-  "Linear Clone",
-  "Stripe Mock",
+  {
+    id: "4",
+    quote: "GP Properties",
+    author: "GP Properties",
+    role: "Real Estate Agency",
+    company: "GP Properties",
+    rating: 5,
+    logo: "/gp-properties.webp",
+  },
+  {
+    id: "5",
+    quote: "Nakshe",
+    author: "Nakshe",
+    role: "Business",
+    company: "Nakshe",
+    rating: 5,
+    logo: "/nakshe.webp",
+  },
+  {
+    id: "6",
+    quote: "We3 Architects",
+    author: "We3 Architects",
+    role: "Architecture",
+    company: "We3 Architects",
+    rating: 5,
+    logo: "/we3-architects.webp",
+  },
+  {
+    id: "7",
+    quote: "White Horse Spaces",
+    author: "White Horse Spaces",
+    role: "Interior Designing",
+    company: "White Horse Spaces",
+    rating: 5,
+    logo: "/white-horse-spaces.webp",
+  },
 ];
 
 export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-24 bg-bg-light relative overflow-hidden grid-dots"
+      className="section-padding bg-bg-dark overflow-hidden"
     >
-      {/* Decorative Blur Blob */}
-      <div className="absolute top-1/2 right-0 w-80 h-80 rounded-full bg-secondary/5 blur-[100px] pointer-events-none" />
+      <div className="container-custom">
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">
-            Client Success
+        {/* Section Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <span className="text-primary font-bold tracking-widest uppercase text-sm mb-3 block">
+            Our Clients
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Trusted by Innovators and Market Leaders
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
+            Businesses We've Worked With
           </h2>
 
-          <p className="text-gray-300 text-base leading-relaxed">
-            See how we help startups scale up their conversion efficiency and generate measurable bottom-line growth.
+          <p className="text-gray-300 text-lg">
+            A look at some of the businesses we've had the opportunity to work with.
           </p>
         </div>
 
-        {/* Testimonials Slide Carousel */}
+        {/* Client Logo Carousel */}
         <TestimonialCarousel testimonials={TESTIMONIALS} />
-
-        {/* Company Logos Grid */}
-        <div className="mt-16 pt-12 border-t border-white/10">
-          <p className="text-center text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">
-            Scaling Brands Worldwide
-          </p>
-
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-8 items-center justify-items-center opacity-80">
-            {LOGOS.map((logo) => (
-              <span
-                key={logo}
-                className="font-extrabold text-gray-300 text-sm md:text-base select-none uppercase tracking-wider hover:text-primary transition-colors cursor-default"
-              >
-                {logo}
-              </span>
-            ))}
-          </div>
-        </div>
 
       </div>
     </section>
