@@ -6,7 +6,6 @@ import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
 import Pricing from "@/components/sections/Pricing";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Team from "@/components/sections/Team";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
