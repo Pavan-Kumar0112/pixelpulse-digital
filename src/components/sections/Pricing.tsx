@@ -1,163 +1,157 @@
+
 "use client";
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, HelpCircle, Shield } from "lucide-react";
+import {
+  Search,
+  Target,
+  TrendingUp,
+  ArrowRight,
+} from "lucide-react";
 import Button from "../ui/Button";
 
-const PLANS = [
+const STEPS = [
   {
-    id: "starter",
-    name: "Starter Pulse",
-    price: "$2,499",
-    billing: "per month",
-    description: "Perfect for seed-stage startups and local businesses looking to establish solid growth channels.",
-    features: [
-      "2 Core Growth Channels",
-      "Monthly SEO Maintenance Audit",
-      "Standard Ad Management ($5k Max Spend)",
-      "Monthly Growth Reports",
-      "48-hour Email Support",
-      "Standard KPI Dashboard",
-    ],
-    cta: "Start Scaling",
-    popular: false,
-    color: "border-gray-100 bg-white",
+    number: "01",
+    title: "Understand Your Business",
+    description:
+      "Before starting, we take the time to understand your business, target audience, services, and goals. This helps identify what your business needs to attract more customers.",
+    icon: Search,
   },
   {
-    id: "growth",
-    name: "Growth Accelerator",
-    price: "$4,999",
-    billing: "per month",
-    description: "Designed for scaling brands aiming to capture market share and double conversion efficiency.",
-    features: [
-      "4 Core Growth Channels",
-      "Comprehensive SEO & Content Roadmap",
-      "Advanced Ad Management ($25k Max Spend)",
-      "Bi-Weekly Strategy Sync Calls",
-      "24-hour Slack Support",
-      "Custom Looker Studio Attributions",
-      "Landing Page A/B Conversion Audit",
-      "Dedicated Growth Strategist",
-    ],
-    cta: "Claim Free Consultation",
-    popular: true,
-    color: "border-primary bg-white shadow-xl shadow-primary/5 ring-2 ring-primary/20",
+    number: "02",
+    title: "Create the Right Strategy",
+    description:
+      "Based on your goals, we identify the right marketing approach, whether it's SEO, Google Ads, Meta Ads, AI advertisements, or improving your website conversions.",
+    icon: Target,
   },
   {
-    id: "enterprise",
-    name: "Enterprise Enterprise",
-    price: "Custom",
-    billing: "tailored campaigns",
-    description: "For global brands requiring custom omnichannel campaigns, dedicated creative assets, and absolute scaling.",
-    features: [
-      "Unlimited Marketing Channels",
-      "Full Creative Asset Pipeline (Design + Copy)",
-      "Unlimited Ad Budget Management",
-      "Weekly Strategic Syncs",
-      "Dedicated Slack Team & Phone Support",
-      "Advanced Attribution (Server-side & CRM)",
-      "Ongoing Landing Page Dev & CRO",
-      "Full Quarterly Marketing Audit",
-    ],
-    cta: "Contact Enterprise Team",
-    popular: false,
-    color: "border-gray-100 bg-white",
+    number: "03",
+    title: "Execute, Monitor & Improve",
+    description:
+      "Once the strategy is ready, we put it into action, monitor how things perform, and make necessary improvements to help your business generate more enquiries and customers.",
+    icon: TrendingUp,
   },
 ];
 
 export default function Pricing() {
   const handleScrollToContact = () => {
     const contactSection = document.querySelector("#contact");
+
     if (contactSection) {
       window.scrollTo({
-        top: contactSection.getBoundingClientRect().top + window.scrollY - 80,
+        top:
+          contactSection.getBoundingClientRect().top +
+          window.scrollY -
+          80,
         behavior: "smooth",
       });
     }
   };
 
   return (
-    <section id="pricing" className="py-24 bg-bg-light relative overflow-hidden grid-dots">
-      {/* Decorative Blob */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full bg-accent/5 blur-[100px] pointer-events-none" />
+    <section
+      id="pricing"
+      className="py-24 bg-[#111111] relative overflow-hidden"
+    >
+      {/* Decorative Gold Glow */}
+      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full bg-[#B99743]/10 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#B99743]/5 blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">
-            Pricing Plans
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto mb-16 space-y-5"
+        >
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#B99743]">
+            How We Work
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-            Transparent Pricing Structured for Growth
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            A Clear Process.
+            <span className="block text-[#B99743]">
+              Focused Execution. Better Growth.
+            </span>
           </h2>
-          <p className="text-muted text-base leading-relaxed">
-            Choose a tier that aligns with your active goals. No hidden fees. Cancel or upgrade your plan anytime with a 30-day notice.
+
+          <p className="text-gray-400 text-base leading-relaxed max-w-2xl mx-auto">
+            Every business has different goals. We take a practical,
+            straightforward approach to understanding your needs,
+            choosing the right marketing strategy, and putting it
+            into action.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {PLANS.map((plan, idx) => (
-            <motion.div
-              key={plan.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className={`rounded-3xl border p-8 flex flex-col justify-between relative group ${plan.color}`}
-            >
-              {/* Popular Badge */}
-              {plan.popular && (
-                <span className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-primary to-secondary text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-full shadow-md shadow-primary/20">
-                  Most Popular
-                </span>
-              )}
+        {/* Three-Step Process */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {STEPS.map((step, idx) => {
+            const Icon = step.icon;
 
-              <div>
-                {/* Plan Header */}
-                <div className="mb-8 space-y-4">
-                  <h3 className="font-bold text-xl text-bg-dark">{plan.name}</h3>
-                  <p className="text-muted text-xs leading-relaxed">{plan.description}</p>
-                  <div className="pt-4 flex items-baseline gap-1.5">
-                    <span className="text-4xl font-black text-bg-dark tracking-tight">{plan.price}</span>
-                    <span className="text-muted text-xs font-medium">/ {plan.billing}</span>
+            return (
+              <motion.div
+                key={step.number}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.6,
+                  delay: idx * 0.15,
+                }}
+                className="relative group rounded-2xl border border-[#B99743]/25 bg-[#191919] p-8 transition-all duration-300 hover:border-[#B99743]/70 hover:-translate-y-2"
+              >
+                {/* Step Number and Icon */}
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-5xl font-black text-[#B99743]/25">
+                    {step.number}
+                  </span>
+
+                  <div className="w-14 h-14 rounded-xl border border-[#B99743]/40 bg-[#B99743]/10 flex items-center justify-center">
+                    <Icon className="w-7 h-7 text-[#D6B45C]" />
                   </div>
                 </div>
 
-                {/* Features List */}
-                <ul className="space-y-4 mb-8">
-                  {plan.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-3 text-sm text-bg-dark">
-                      <span className={`rounded-full p-0.5 mt-0.5 shrink-0 ${plan.popular ? "bg-primary/10 text-primary" : "bg-gray-100 text-muted"}`}>
-                        <Check className="w-3.5 h-3.5" />
-                      </span>
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                {/* Step Content */}
+                <h3 className="text-xl font-bold text-white mb-4">
+                  {step.title}
+                </h3>
 
-              {/* Call To Action */}
-              <div className="pt-4">
-                <Button
-                  variant={plan.popular ? "primary" : "white"}
-                  className="w-full border border-gray-200"
-                  onClick={handleScrollToContact}
-                >
-                  {plan.cta}
-                </Button>
-              </div>
-            </motion.div>
-          ))}
+                <p className="text-sm text-gray-400 leading-7">
+                  {step.description}
+                </p>
+
+                {/* Bottom Gold Accent */}
+                <div className="mt-8 h-[2px] w-12 bg-[#B99743] transition-all duration-300 group-hover:w-full" />
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Safe-guarantee tag */}
-        <div className="mt-12 text-center text-xs text-muted flex items-center justify-center gap-2">
-          <Shield className="w-4 h-4 text-emerald-500" />
-          All plan activations include an initial onboarding kickoff call and dedicated Strategy manager.
-        </div>
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 text-center"
+        >
+          <p className="text-gray-300 text-lg font-medium mb-6">
+            Ready to take the next step for your business?
+          </p>
+
+          <Button
+            variant="primary"
+            onClick={handleScrollToContact}
+          >
+            Let's Talk
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Button>
+        </motion.div>
 
       </div>
     </section>
