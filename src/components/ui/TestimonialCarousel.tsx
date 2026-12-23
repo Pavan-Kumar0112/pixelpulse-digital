@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 interface Testimonial {
   id: string;
@@ -94,8 +94,25 @@ export default function TestimonialCarousel({
             className="w-full flex flex-col items-center text-center px-4"
           >
 
+            {/* Five Gold Stars */}
+            <div
+              className="flex items-center justify-center gap-1 mb-4"
+              aria-label={`${current.rating} out of 5 stars`}
+            >
+              {Array.from({ length: 5 }, (_, i) => (
+                <Star
+                  key={i}
+                  className={`w-5 h-5 ${
+                    i < current.rating
+                      ? "fill-[#B99743] text-[#B99743]"
+                      : "fill-transparent text-[#B99743]/40"
+                  }`}
+                />
+              ))}
+            </div>
+
             {/* Client Logo */}
-            <div className="mt-4 w-[280px] max-w-full h-[140px] relative overflow-hidden rounded-xl border border-[#B99743] bg-[#FAF9F5] shadow-sm">
+            <div className="mt-0 w-[280px] max-w-full h-[140px] relative overflow-hidden rounded-xl border border-[#B99743] bg-[#FAF9F5] shadow-sm">
               <Image
                 src={current.logo}
                 alt={`${current.company} logo`}
