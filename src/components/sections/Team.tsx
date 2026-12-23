@@ -41,7 +41,7 @@ const OUTCOMES = [
     icon: TrendingUp,
     title: "Turn Visits Into Enquiries",
     description:
-      "Getting people to your website is one thing. Helping them take the next step—whether that's calling, messaging or filling out a form—is what matters.",
+      "Getting people to your website is one thing. Helping them take the next step, whether that's calling, messaging or filling out a form is what matters.",
   },
 ];
 
@@ -68,16 +68,11 @@ export default function Team() {
             What We Work Towards
           </span>
 
-          <h2 className="text-3xl md:text-5xl font-bold text-secondary mb-6 leading-tight">
-            More People Finding You.
-            <span className="text-primary"> More Reasons to Contact You.</span>
-          </h2>
-
-          <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-            Your business needs more than just an online presence. People
-            need to find you, understand what you offer and know how to
-            get in touch. That's what we focus on.
-          </p>
+          <h2 className="text-3xl md:text-5xl font-bold text-black mb-6 leading-tight">
+  More People Finding You.
+  <br />
+  <span className="text-black">More Reasons to Contact You.</span>
+</h2>
         </motion.div>
 
         {/* Outcome Cards */}
