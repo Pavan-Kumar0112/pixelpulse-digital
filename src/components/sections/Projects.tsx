@@ -11,44 +11,33 @@ const PROJECTS = [
   {
     id: "fintech",
     logo: "/gp-properties-card.webp",
-    title: "Aura FinTech",
-    category: "Financial Technology",
-    description: "Built and scaled Aura's organic presence, combined with surgical search campaigns to capture high-value customer acquisitions.",
+    title: "GP Properties",
+    category: "Real Estate Agency",
+    description: "The Business required Google Business Profile Optimisation services and we took the business to Top 5 in Mysore",
     results: [
-      { label: "Traffic Growth", value: "+142%" },
-      { label: "Conversion Rate", value: "+38%" },
-      { label: "Acquisition ROI", value: "4.2x" },
+      { label: "Business Ranking", value: "Top 5" },
     ],
-    gradient: "from-primary to-accent",
-    chartDots: [30, 45, 40, 60, 55, 78, 90],
   },
   {
     id: "ecommerce",
     logo: "/calids-card.webp",
-    title: "Velo Fashion Group",
-    category: "E-Commerce & Retail",
-    description: "Re-engineered Velo's Meta Ads funnel and landing page architecture to unlock maximum direct-to-consumer purchase conversions.",
+    title: "Calids",
+    category: "Landscaping Company",
+    description: "The business wanted Google Business Profile Optimisation services and we took the business to Top 10 in Bangalore",
     results: [
-      { label: "Traffic Growth", value: "+310%" },
-      { label: "Conversion Rate", value: "+76%" },
-      { label: "Sales Revenue ROI", value: "5.8x" },
+      { label: "Business Ranking", value: "Top 10" },
     ],
-    gradient: "from-accent to-secondary",
-    chartDots: [20, 35, 50, 45, 68, 80, 95],
   },
   {
     id: "saas",
     logo: "/white-horse-spaces-card.webp",
-    title: "Solas Health Tech",
-    category: "B2B SaaS / MedTech",
-    description: "Created a comprehensive SEO cluster strategy coupled with localized LinkedIn ads to capture enterprise accounts.",
+    title: "White Horse Spaces",
+    category: "Interior Designing Company",
+    description: "The business required both Google Business Profile Optimisation services & Google Ads, currently the business ranks in Top 10 and the number of leads have increased.",
     results: [
-      { label: "Traffic Growth", value: "+88%" },
-      { label: "Lead Conversions", value: "+45%" },
-      { label: "Contract Value ROI", value: "3.5x" },
+      { label: "Business Ranking", value: "Top 10" },
+      { label: "Leads Growth", value: "2-3x" },
     ],
-    gradient: "from-secondary to-primary",
-    chartDots: [40, 42, 55, 48, 62, 70, 85],
   },
 ];
 
@@ -143,14 +132,20 @@ export default function Projects() {
                 </div>
 
                 {/* Performance Metrics Block */}
-                <div className="grid grid-cols-3 gap-2 pt-6 mt-6 border-t border-gray-100 text-center">
+                <div
+                  className={`grid ${
+                    project.results.length === 1
+                      ? "grid-cols-1"
+                      : "grid-cols-2"
+                  } gap-2 pt-6 mt-6 border-t border-gray-100 text-center`}
+                >
                   {project.results.map((res) => (
                     <div key={res.label} className="space-y-1">
                       <div className="text-lg font-black text-bg-dark tracking-tight">
                         {res.value}
                       </div>
 
-                      <div className="text-[10px] font-bold text-muted uppercase tracking-wider leading-none">
+                      <div className="text-[10px] font-bold text-muted uppercase tracking-wider leading-none whitespace-nowrap">
                         {res.label}
                       </div>
                     </div>
