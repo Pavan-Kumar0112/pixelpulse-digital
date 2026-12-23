@@ -4,7 +4,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Clock, TrendingUp } from "lucide-react";
+import { Clock, Instagram } from "lucide-react";
 
 export default function About() {
   return (
@@ -28,7 +28,7 @@ export default function About() {
             </span>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-              The Person Behind 
+              The Person Behind
               <br />
               Apex Marketing Agency
             </h2>
@@ -66,7 +66,7 @@ export default function About() {
           className="lg:col-span-6 grid grid-cols-2 gap-6"
         >
 
-          {/* Personal Photograph: Centred First Row */}
+          {/* Personal Photograph */}
           <div className="col-span-2 flex justify-center">
             <div
               style={{ width: "calc(50% - 0.75rem)" }}
@@ -98,14 +98,14 @@ export default function About() {
             </p>
           </div>
 
-          {/* Growth Card */}
+          {/* Instagram Followers Card */}
           <div className="p-6 rounded-2xl border border-gray-100 bg-white hover:border-primary/10 hover:shadow-lg transition-all duration-300 group">
             <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 text-amber-500 bg-amber-500/5">
-              <TrendingUp className="w-6 h-6" />
+              <Instagram className="w-6 h-6" />
             </div>
-              10,000+
+
             <div className="text-3xl sm:text-4xl font-black text-bg-dark tracking-tight">
-              
+              10,000+
             </div>
 
             <p className="text-muted text-xs font-semibold mt-2 tracking-wide uppercase">
@@ -114,7 +114,6 @@ export default function About() {
           </div>
 
         </motion.div>
-
       </div>
     </section>
   );
