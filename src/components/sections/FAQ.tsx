@@ -19,9 +19,9 @@ const FAQ_ITEMS = [
   },
   {
     id: "3",
-    question: "Do you guarantee first-page Google rankings or a fixed number of leads?",
+    question: "Do you guarantee a fixed number of leads?",
     answer:
-      "No genuine marketer can guarantee exact Google rankings or a fixed number of leads. Search rankings, customer behaviour and advertising performance depend on several factors. My focus is on doing the right work, monitoring the results and improving the approach based on what the data shows.",
+      "No genuine marketer can guarantee a fixed number of leads. Customer behaviour, service demand affects advertising performance. My focus is on doing the right work, monitoring the results and improving the approach based on what the data shows.",
   },
   {
     id: "4",
@@ -63,7 +63,7 @@ const FAQ_ITEMS = [
     id: "10",
     question: "How do we get started?",
     answer:
-      "Simply get in touch through WhatsApp or the contact form. We'll discuss your business, what you're looking to achieve and which marketing services would be suitable. From there, we can discuss the next steps.",
+      "Simply get in touch with a call or through WhatsApp or the contact form. We'll discuss your business, what you're looking to achieve and which marketing services would be suitable. From there, we can discuss the next steps.",
   },
 ];
 
@@ -83,9 +83,6 @@ export default function FAQ() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="text-muted text-base leading-relaxed">
-            A few things you may want to know before getting started.
-          </p>
         </div>
 
         {/* FAQs Accordion */}
