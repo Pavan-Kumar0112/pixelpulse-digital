@@ -102,11 +102,11 @@ export default function TestimonialCarousel({
               {Array.from({ length: 5 }, (_, i) => (
                 <Star
                   key={i}
-                  className={`w-5 h-5 ${
-                    i < current.rating
-                      ? "fill-[#B99743] text-[#B99743]"
-                      : "fill-transparent text-[#B99743]/40"
-                  }`}
+                  className={`w-6 h-6 transition-all duration-300 ${
+  i < current.rating
+    ? "fill-[#FFD700] text-[#FFD700] drop-shadow-[0_0_5px_rgba(255,215,0,0.9)]"
+    : "fill-transparent text-[#FFD700]/40"
+}`}
                 />
               ))}
             </div>
