@@ -74,7 +74,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="section-padding bg-bg-dark overflow-hidden"
+      className="pt-32 pb-24 bg-bg-dark overflow-hidden"
     >
       <div className="container-custom">
 
@@ -87,10 +87,6 @@ export default function Testimonials() {
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
             Businesses We've Worked With
           </h2>
-
-          <p className="text-gray-300 text-lg">
-            A look at some of the businesses we've had the opportunity to work with.
-          </p>
         </div>
 
         {/* Client Logo Carousel */}
