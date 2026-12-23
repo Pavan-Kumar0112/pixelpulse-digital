@@ -24,12 +24,12 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <About />
-        <Services />
+        <Testimonials />
         <Projects />
+        <Services />
         <Pricing />
         <Team />
-        <Testimonials />
-        <FAQ />
+         <FAQ />
         <Contact />
       </main>
 
