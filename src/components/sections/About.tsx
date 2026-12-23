@@ -90,7 +90,7 @@ export default function About() {
             </div>
 
             <div className="text-3xl sm:text-4xl font-black text-bg-dark tracking-tight">
-              —
+              2,920+
             </div>
 
             <p className="text-muted text-xs font-semibold mt-2 tracking-wide uppercase">
@@ -105,7 +105,7 @@ export default function About() {
             </div>
 
             <div className="text-3xl sm:text-4xl font-black text-bg-dark tracking-tight">
-              —
+              
             </div>
 
             <p className="text-muted text-xs font-semibold mt-2 tracking-wide uppercase">
