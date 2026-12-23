@@ -1,114 +1,126 @@
+
 "use client";
 
 import React from "react";
 import { motion } from "framer-motion";
+import {
+  Search,
+  MessageCircle,
+  MousePointerClick,
+  TrendingUp,
+} from "lucide-react";
 
-const TEAM = [
+const OUTCOMES = [
   {
-    id: "sarah",
-    name: "Sarah Jenkins",
-    role: "Founder & Growth Director",
-    experience: "12+ Years (Ex-Stripe Growth)",
-    linkedin: "https://linkedin.com",
-    initials: "SJ",
-    gradient: "from-primary to-accent",
+    id: "visibility",
+    number: "01",
+    icon: Search,
+    title: "Help People Find Your Business",
+    description:
+      "When someone searches for what you offer, your business should have a chance to show up. We work on making that happen through Google and your website.",
   },
   {
-    id: "david",
-    name: "David Chen",
-    role: "Head of Paid Acquisition",
-    experience: "9+ Years (Managed $50M+ Spend)",
-    linkedin: "https://linkedin.com",
-    initials: "DC",
-    gradient: "from-accent to-secondary",
+    id: "contact",
+    number: "02",
+    icon: MessageCircle,
+    title: "Make It Easy to Contact You",
+    description:
+      "People shouldn't have to search around to understand your business or find your contact details. Make the next step clear and simple.",
   },
   {
-    id: "elena",
-    name: "Elena Rostova",
-    role: "Creative Director & Brand Lead",
-    experience: "8+ Years (Awwwards Jury Member)",
-    linkedin: "https://linkedin.com",
-    initials: "ER",
-    gradient: "from-secondary to-primary",
+    id: "reach",
+    number: "03",
+    icon: MousePointerClick,
+    title: "Reach More Potential Customers",
+    description:
+      "Put your business in front of more people through Google and social media ads, instead of waiting for them to find you on their own.",
   },
   {
-    id: "marcus",
-    name: "Marcus Vance",
-    role: "Technical SEO & Data Architect",
-    experience: "7+ Years (Ex-Linear SEO lead)",
-    linkedin: "https://linkedin.com",
-    initials: "MV",
-    gradient: "from-amber-500 to-primary",
+    id: "enquiries",
+    number: "04",
+    icon: TrendingUp,
+    title: "Turn Visits Into Enquiries",
+    description:
+      "Getting people to your website is one thing. Helping them take the next step—whether that's calling, messaging or filling out a form—is what matters.",
   },
 ];
 
 export default function Team() {
   return (
-    <section id="team" className="py-24 bg-white relative overflow-hidden">
-      {/* Decorative Blur */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
+    <section
+      id="team"
+      className="py-24 bg-white relative overflow-hidden"
+    >
+      {/* Subtle background decoration */}
+      <div className="absolute -top-24 -right-24 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">
-            Our Experts
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <span className="inline-block text-primary font-bold tracking-[0.2em] text-xs uppercase mb-4">
+            What We Work Towards
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
-            Meet the Growth Leadership Team
+
+          <h2 className="text-3xl md:text-5xl font-bold text-secondary mb-6 leading-tight">
+            More People Finding You.
+            <span className="text-primary"> More Reasons to Contact You.</span>
           </h2>
-          <p className="text-muted text-base leading-relaxed">
-            We are a compact group of senior strategists, copywriters, and paid acquisition specialists who work directly on your accounts.
+
+          <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+            Your business needs more than just an online presence. People
+            need to find you, understand what you offer and know how to
+            get in touch. That's what we focus on.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Profiles Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {TEAM.map((member, idx) => (
-            <motion.div
-              key={member.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="p-6 rounded-3xl border border-gray-100 bg-white hover:border-primary/10 hover:shadow-lg transition-all duration-300 group flex flex-col items-center text-center"
-            >
-              {/* Profile Avatar Initials with Gradient */}
-              <div className={`w-28 h-28 rounded-full bg-gradient-to-tr ${member.gradient} flex items-center justify-center text-white text-3xl font-extrabold shadow-md mb-6 transition-transform duration-300 group-hover:scale-105 select-none relative`}>
-                {member.initials}
-                {/* Floating shine effect on hover */}
-                <div className="absolute inset-0 rounded-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 overflow-hidden" />
-              </div>
+        {/* Outcome Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {OUTCOMES.map((item, index) => {
+            const Icon = item.icon;
 
-              {/* Bio Details */}
-              <h3 className="font-bold text-lg text-bg-dark mb-1">{member.name}</h3>
-              <p className="text-primary text-xs font-bold uppercase tracking-wider mb-3">
-                {member.role}
-              </p>
-              
-              <div className="w-full h-[1px] bg-gray-100 my-3" />
-              
-              <p className="text-muted text-xs font-semibold mb-6">
-                {member.experience}
-              </p>
-
-              {/* LinkedIn Button */}
-              <a
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-gray-100 hover:border-primary/20 hover:text-primary flex items-center justify-center transition-colors text-muted cursor-pointer"
-                aria-label={`${member.name} LinkedIn Profile`}
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.12,
+                }}
+                whileHover={{ y: -8 }}
+                className="group relative bg-white border border-gray-200 rounded-2xl p-7 shadow-sm hover:shadow-xl hover:border-primary/40 transition-all duration-300"
               >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-            </motion.div>
-          ))}
-        </div>
+                <div className="flex items-center justify-between mb-8">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <Icon className="w-7 h-7 text-primary group-hover:text-white transition-colors duration-300" />
+                  </div>
 
+                  <span className="text-sm font-semibold text-gray-300 group-hover:text-primary transition-colors duration-300">
+                    {item.number}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold text-secondary mb-4 leading-snug">
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-7">
+                  {item.description}
+                </p>
+
+                <div className="absolute bottom-0 left-7 right-7 h-[3px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 rounded-full" />
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
