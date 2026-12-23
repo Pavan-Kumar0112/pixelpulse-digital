@@ -115,7 +115,7 @@ export default function TestimonialCarousel({
                 alt={`${current.company} logo`}
                 fill
                 sizes="280px"
-                className="object-contain p-2"
+                className="object-contain"
               />
             </div>
 
