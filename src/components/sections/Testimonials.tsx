@@ -68,6 +68,24 @@ const TESTIMONIALS = [
     rating: 5,
     logo: "/white-horse-spaces.webp",
   },
+  {
+    id: "8",
+    quote: "Annavilasam",
+    author: "Annavilasam",
+    role: "Veg & Non-Veg Restaurant",
+    company: "Annavilasam",
+    rating: 5,
+    logo: "/annavilasam-client-logo.webp",
+  },
+  {
+    id: "9",
+    quote: "Boston Institute of Analytics",
+    author: "Boston Institute of Analytics",
+    role: "Educational Institute",
+    company: "Boston Institute of Analytics",
+    rating: 5,
+    logo: "/boston-institute-of-analytics.webp",
+  },
 ];
 
 export default function Testimonials() {
