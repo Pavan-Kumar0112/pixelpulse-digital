@@ -103,9 +103,9 @@ export default function Services() {
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
             Our Services
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
   Tailored Marketing Services Designed to Get Customers
-</h2>
+</div>
         </div>
 
         {/* Services Grid */}
@@ -128,9 +128,9 @@ export default function Services() {
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 ${service.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-bg-dark mb-3 group-hover:text-primary transition-colors duration-300">
+                  <h2 className="text-lg font-bold text-bg-dark mb-3 group-hover:text-primary transition-colors duration-300">
                     {service.title}
-                  </h3>
+                  </h2>
                   <p className="text-muted text-sm leading-relaxed mb-6">
                     {service.description}
                   </p>
