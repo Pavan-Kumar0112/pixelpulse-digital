@@ -102,9 +102,9 @@ export default function Testimonials() {
             Our Clients
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
+          <div className="text-4xl md:text-5xl font-black text-white mb-4">
             Businesses We've Worked With
-          </h2>
+          </div>
         </div>
 
         {/* Client Logo Carousel */}
