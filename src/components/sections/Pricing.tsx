@@ -73,12 +73,12 @@ export default function Pricing() {
             How We Work
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
             A Clear Process.
             <span className="block text-[#B99743]">
               Focused Execution. Better Growth.
             </span>
-          </h2>
+          </div>
 
           <p className="text-gray-400 text-base leading-relaxed max-w-2xl mx-auto">
             Every business has different goals. We take a practical,
