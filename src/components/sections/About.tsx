@@ -27,11 +27,11 @@ export default function About() {
               Who I Am
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
+            <div className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
               The Person Behind
               <br />
               Apex Marketing Agency
-            </h2>
+            </div>
           </div>
 
           <div className="space-y-6">
