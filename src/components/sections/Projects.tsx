@@ -73,9 +73,9 @@ export default function Projects() {
               Success Stories
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
+            <div className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
               Featured Client Campaigns and Real Performance Results
-            </h2>
+            </div>
           </div>
 
           <Button
