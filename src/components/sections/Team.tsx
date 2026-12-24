@@ -68,11 +68,11 @@ export default function Team() {
             What We Work Towards
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight mb-6 leading-tight">
+          <div className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight mb-6 leading-tight">
   More People Finding You.
   <br />
   <span className="text-black">More Reasons to Contact You.</span>
-</h2>
+</div>
         </motion.div>
 
         {/* Outcome Cards */}
