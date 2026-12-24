@@ -13,17 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Apex Marketing Agency | Strategy, Visibility & Growth",
-  description: "Apex Marketing Agency helps businesses improve online visibility through SEO, Google Ads, Meta Ads and AI visibility strategies.",
+  title: "Best Marketing Agency in Bangalore | Digital Marketing &amp; SEO services, if you want the best marketing services like Google ads, Meta ads, AI Ads, Website conversion optimization, Seo services for Google business profile or website, then contact Apex Marketing Agency",
+  description: "Get the best marketing services for you business at Apex Marketing Agency. SEO, Google Ads, Meta Ads and AI visibility strategies, website conversion optimizations",
   keywords: [
     "digital marketing agency",
     "SEO agency",
-    "Google PPC Ads",
+    "Google Ads",
     "Facebook Ads management",
     "Instagram marketing",
     "brand strategy",
     "conversion rate optimization",
-    "web design agency",
+    "website design agency",
+    "website conversion optimization
     "analytics and reporting",
   ],
   authors: [{ name: "Apex Marketing Agency" }],
