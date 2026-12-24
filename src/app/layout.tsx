@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "brand strategy",
     "conversion rate optimization",
     "website design agency",
-    "website conversion optimization
+    "website conversion optimization"
     "analytics and reporting",
   ],
   authors: [{ name: "Apex Marketing Agency" }],
