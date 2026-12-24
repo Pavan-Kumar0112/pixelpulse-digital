@@ -90,10 +90,10 @@ export default function LeadGenerationPage() {
             </span>
           </a>
           <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
-            <a href="/" className="nav-link">Home</a>
-            <a href="/#services" className="nav-link">Services</a>
-            <a href="/#projects" className="nav-link">Work</a>
-            <a href="/#faq" className="nav-link">FAQs</a>
+            <a href="/" className="text-[11px] font-bold uppercase tracking-[.14em] text-white/60 transition-colors duration-200 hover:text-[#f2c65c]">Home</a>
+            <a href="/#services" className="text-[11px] font-bold uppercase tracking-[.14em] text-white/60 transition-colors duration-200 hover:text-[#f2c65c]">Services</a>
+            <a href="/#projects" className="text-[11px] font-bold uppercase tracking-[.14em] text-white/60 transition-colors duration-200 hover:text-[#f2c65c]">Work</a>
+            <a href="/#faq" className="text-[11px] font-bold uppercase tracking-[.14em] text-white/60 transition-colors duration-200 hover:text-[#f2c65c]">FAQs</a>
             <a href="/#contact" className="inline-flex items-center gap-2 rounded-full bg-[#d9a52e] px-5 py-3 text-[10px] font-black uppercase tracking-[.12em] text-black transition hover:bg-[#f4c75d]">Let&apos;s Talk <ArrowUpRight size={14} /></a>
           </nav>
           <a href="/#contact" className="rounded-full bg-[#d9a52e] px-4 py-3 text-[10px] font-black uppercase tracking-wider text-black md:hidden">Let&apos;s Talk</a>
@@ -302,17 +302,6 @@ export default function LeadGenerationPage() {
       </footer>
 
       <a href={whatsappLink} target="_blank" rel="noreferrer" aria-label="Chat with Apex Marketing Agency on WhatsApp" className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-[#f1c65b]/40 bg-[#d9a52e] text-black shadow-[0_8px_30px_rgba(217,165,46,.25)] transition hover:-translate-y-1"><MessageCircle size={23} /></a>
-      <style jsx global>{`
-        .nav-link {
-          color: rgba(255,255,255,.6);
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: .14em;
-          text-transform: uppercase;
-          transition: color .2s ease;
-        }
-        .nav-link:hover { color: #f2c65c; }
-      `}</style>
     </main>
   );
 }
