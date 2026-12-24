@@ -80,9 +80,9 @@ export default function FAQ() {
           <span className="text-xs font-bold uppercase tracking-widest text-primary">
             Got Questions?
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
+          <div className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
             Frequently Asked Questions
-          </h2>
+          </div>
         </div>
 
         {/* FAQs Accordion */}
