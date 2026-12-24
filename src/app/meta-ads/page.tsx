@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import {
   ArrowRight, ArrowUpRight, BarChart3, CheckCircle2, Clock3,
-  Instagram, MapPin, MessageCircle, MousePointerClick, Target, Wallet,
+  Camera, MapPin, MessageCircle, MousePointerClick, Target, Wallet,
   Users, Image as ImageIcon,
 } from "lucide-react";
 
@@ -159,7 +159,7 @@ export default function MetaAdsPage() {
                   <p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#d9a52e]">Meta advertising</p>
                   <p className="mt-1 text-sm font-semibold text-white">A sample sponsored post</p>
                 </div>
-                <div className="flex gap-2 text-[#e9bd54]"><Users size={19} /><Instagram size={19} /></div>
+                <div className="flex gap-2 text-[#e9bd54]"><Users size={19} /><Camera size={19} /></div>
               </div>
               <div className="my-6 rounded-xl border border-white/10 bg-black/40 p-4">
                 <div className="flex items-center gap-3">
@@ -210,7 +210,7 @@ export default function MetaAdsPage() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             <article className="rounded-3xl border border-[#d9a52e]/20 bg-gradient-to-br from-[#17140e] to-[#101010] p-7 sm:p-9">
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d9a52e]/10 text-[#e9bd54]"><Instagram size={22} /></div>
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d9a52e]/10 text-[#e9bd54]"><Camera size={22} /></div>
               <h3 className="text-xl font-extrabold">Instagram Ads Management</h3>
               <p className="mt-4 text-sm leading-7 text-white/55">Use image, video, Stories and other available placements to introduce your business and explain what makes your offer worth considering.</p>
               <ul className="mt-6 space-y-3 text-sm text-white/75">{["Plan ad messages for your products or services","Prepare or guide the choice of suitable images and videos","Choose audiences and locations relevant to your business","Direct interested people to your profile, website or enquiry option"].map((item) => <li key={item} className="flex gap-3"><CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#d9a52e]" />{item}</li>)}</ul>
@@ -288,7 +288,7 @@ export default function MetaAdsPage() {
             <p className="mt-5 text-sm leading-7 text-black/55">Both are paid advertising options, but they reach people in different situations.</p>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="rounded-3xl border border-[#d9a52e]/30 bg-[#faf9f6] p-7 sm:p-9"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d9a52e]/10 text-[#b7831d]"><Instagram size={22} /></div><h3 className="text-xl font-extrabold">Facebook and Instagram Ads</h3><p className="mt-4 text-sm leading-7 text-black/60">Show your business to selected audiences while they browse social platforms. Useful for introducing an offer, building interest and encouraging people to enquire.</p></article>
+            <article className="rounded-3xl border border-[#d9a52e]/30 bg-[#faf9f6] p-7 sm:p-9"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d9a52e]/10 text-[#b7831d]"><Camera size={22} /></div><h3 className="text-xl font-extrabold">Facebook and Instagram Ads</h3><p className="mt-4 text-sm leading-7 text-black/60">Show your business to selected audiences while they browse social platforms. Useful for introducing an offer, building interest and encouraging people to enquire.</p></article>
             <article className="rounded-3xl border border-black/10 bg-[#faf9f6] p-7 sm:p-9"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-black/[.05] text-[#b7831d]"><Target size={22} /></div><h3 className="text-xl font-extrabold">Google Search Ads</h3><p className="mt-4 text-sm leading-7 text-black/60">Show paid ads to people searching Google for products or services like yours. Useful for reaching people who are actively looking for a particular solution.</p></article>
           </div>
           <p className="mx-auto mt-7 max-w-3xl text-center text-xs leading-6 text-black/45">The right choice depends on your customers, offer, budget and goals. Some businesses may benefit from using both.</p>
