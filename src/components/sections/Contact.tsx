@@ -80,9 +80,9 @@ export default function Contact() {
             Get In Touch
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
+          <div className="text-3xl sm:text-4xl font-extrabold text-bg-dark tracking-tight">
             Let's Talk About Growing Your Business
-          </h2>
+          </div>
         </div>
 
         {/* Form and Contact Information */}
