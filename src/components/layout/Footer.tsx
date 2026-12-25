@@ -8,7 +8,7 @@ import Button from "../ui/Button";
 const NEWSLETTER_ENDPOINT = "https://formspree.io/f/mwlbwnnv";
 
 // Replace these with your actual profile URLs.
-const INSTAGRAM_URL = "https://instagram.com";
+const INSTAGRAM_URL = "const INSTAGRAM_URL = "https://www.instagram.com/apex.marketingservice/?hl=en";
 const GOOGLE_BUSINESS_URL =
   "PASTE_YOUR_GOOGLE_BUSINESS_PROFILE_URL_HERE";
 
