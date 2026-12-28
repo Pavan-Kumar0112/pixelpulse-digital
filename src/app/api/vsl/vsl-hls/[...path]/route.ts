@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const HLS_DIRECTORY =
-  "/home/u478404015/domains/apexmarketingagency.in/vsl-storage/hls";
+  "/home/u478404015/domains/apexmarketingagency.in/vsl-storage/hls/Apex-VSL-HLS";
 
 const MIME_TYPES: Record<string, string> = {
   ".m3u8": "application/vnd.apple.mpegurl",
