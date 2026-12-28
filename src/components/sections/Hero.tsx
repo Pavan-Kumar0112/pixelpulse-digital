@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Bot, Search, Target } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
 
 export default function Hero() {
   const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -22,16 +22,40 @@ export default function Hero() {
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-7 text-[10px] font-bold uppercase tracking-[.17em] text-white/45"><span>Search engine optimisation</span><span className="hidden h-1 w-1 rounded-full bg-[#d9a52e] sm:block" /><span>Paid advertising</span><span className="hidden h-1 w-1 rounded-full bg-[#d9a52e] sm:block" /><span>AI visibility</span></div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: 35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .9, delay: .15 }} className="relative mx-auto w-full max-w-[510px] lg:col-span-5">
-          <div className="absolute inset-8 rounded-full bg-[#d9a52e]/10 blur-[85px]" />
-          <div className="relative overflow-hidden rounded-[30px] border border-[#d9a52e]/25 bg-gradient-to-br from-[#191713] via-[#101010] to-[#080808] p-6 shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:p-8">
-            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#d9a52e]">The Apex approach</p><p className="mt-1 text-sm font-semibold text-white">Visibility that moves business forward.</p></div><div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9a52e]/35 text-[#e9bd54]"><Target size={19} /></div></div>
-            <div className="space-y-4 py-6">
-              {[{icon:Search,title:"Be found",desc:"Show up when customers search for what you offer."},{icon:Target,title:"Get chosen",desc:"Reach the right audience with focused campaigns."},{icon:Bot,title:"Stay visible",desc:"Build your presence across search and AI discovery."}].map((item,i)=><motion.div key={item.title} initial={{ opacity:0, y:12 }} animate={{ opacity:1,y:0 }} transition={{ delay:.35+i*.13 }} className="flex items-start gap-4 rounded-2xl border border-white/[.07] bg-white/[.035] p-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d9a52e]/10 text-[#e9bd54]"> <item.icon size={19}/></div><div><h3 className="text-sm font-bold text-white">{item.title}</h3><p className="mt-1 text-xs leading-6 text-white/45">{item.desc}</p></div><span className="ml-auto pt-1 text-xs text-[#d9a52e]">0{i+1}</span></motion.div>)}
+        <motion.div
+          initial={{ opacity: 0, x: 35 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: .9, delay: .15 }}
+          className="relative mx-auto w-full lg:col-span-5"
+        >
+          <div className="absolute -inset-5 rounded-[36px] bg-[#d9a52e]/10 blur-[65px]" />
+          <div className="relative overflow-hidden rounded-[26px] border border-[#d9a52e]/45 bg-[#101010] p-2 shadow-[0_30px_100px_rgba(0,0,0,.6)] ring-1 ring-white/5 sm:rounded-[30px] sm:p-3">
+            <div className="mb-2 flex items-center justify-between px-2 pt-1">
+              <div>
+                <p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#d9a52e]">Meet Apex Marketing</p>
+                <p className="mt-1 text-xs font-semibold text-white/75">A personal introduction</p>
+              </div>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d9a52e]/35 bg-[#d9a52e]/[.07] text-[#e9bd54]">
+                <Play size={15} fill="currentColor" />
+              </div>
             </div>
-            <div className="flex items-center justify-between border-t border-white/10 pt-5"><span className="text-[9px] font-semibold uppercase tracking-[.2em] text-white/35">Built around your business goals</span><span className="h-px w-12 bg-gradient-to-r from-[#d9a52e] to-transparent" /></div>
+
+            <video
+              className="aspect-video w-full rounded-[18px] bg-black object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Introduction to Apex Marketing Agency"
+            >
+              <source src="/api/vsl" type="video/mp4" />
+              Your browser does not support HTML video.
+            </video>
+
+            <div className="flex items-center justify-between px-2 pb-1 pt-3">
+              <span className="text-[9px] font-semibold uppercase tracking-[.18em] text-white/40">Strategy · Visibility · Growth</span>
+              <span className="h-px w-10 bg-gradient-to-r from-[#d9a52e] to-transparent" />
+            </div>
           </div>
-          <div className="absolute -bottom-5 -right-3 rounded-xl border border-[#d9a52e]/25 bg-[#17140e] px-4 py-3 shadow-xl sm:-right-7"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#d9a52e]">APEX</p><p className="mt-1 text-[10px] text-white/60">Strategy · Visibility · Growth</p></div>
         </motion.div>
       </div>
     </section>
